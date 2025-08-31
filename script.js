@@ -170,6 +170,7 @@ function playCatchTheBone(href) {
 function initVideoPage() {
   const video = document.querySelector('video');
   if (!video) return;
+  return;
 
   const controls = document.createElement('div');
   controls.className = 'video-controls';
