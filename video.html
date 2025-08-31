@@ -6,8 +6,13 @@
   <title>For Your Dog</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="video">
   <h1>Tell Your Dog I Said :</h1>
+  <div class="step-indicator" aria-label="Progress">
+    <span class="dot" aria-hidden="true"></span>
+    <span class="dot" aria-hidden="true"></span>
+    <span class="dot is-active" aria-hidden="true"></span>
+  </div>
   <video controls autoplay>
     <source src="dawg-video.mp4" type="video/mp4">
     Oops! Your browser is too shy to play this doggo masterpiece.
@@ -16,5 +21,6 @@
   <a class="github-link" href="https://github.com/yash1823/dont-rileup-da-dawg" target="_blank">
     View Source on GitHub
   </a>  
+<script src="script.js" defer></script>
 </body>
 </html>

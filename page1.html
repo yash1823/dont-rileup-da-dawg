@@ -6,20 +6,26 @@
   <title>Are You Really Sure?</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="step1">
   <div class="container">
     <h1>Are You Really Sure?</h1>
+    <div class="step-indicator" aria-label="Progress">
+      <span class="dot is-active" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+    </div>
     <p class="question">
-      You really shoudn't be clicking on random websites though<br>
+      You really shouldn't be clicking on random websites though<br>
       Do you really want to proceed?
     </p>
-    <div>
-      <button onclick="window.location.href='page2.html'">Yes, let's go!</button>
-      <button onclick="window.location.href='sorry.html'">No, I'm scared!</button>
+    <div class="cta-group">
+      <button class="nav-button action-yes" data-href="page2.html">Yes, let's go!</button>
+      <button class="nav-button action-no" data-href="sorry.html">No, I'm scared!</button>
     </div>
   </div>
   <a class="github-link" href="https://github.com/yash1823/dont-rileup-da-dawg" target="_blank">
     View Source on GitHub
   </a>  
+<script src="script.js" defer></script>
 </body>
 </html>
