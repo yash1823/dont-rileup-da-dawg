@@ -6,20 +6,26 @@
   <title>Final Step!</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="step2">
   <div class="container">
     <h1>Almost There!</h1>
+    <div class="step-indicator" aria-label="Progress">
+      <span class="dot" aria-hidden="true"></span>
+      <span class="dot is-active" aria-hidden="true"></span>
+      <span class="dot" aria-hidden="true"></span>
+    </div>
     <p class="question">
       Get ready...<br>
       Click below to see what your dog has been waiting for!
     </p>
-    <div>
-      <button onclick="window.location.href='video.html'">Show Me!</button>
-      <button onclick="window.location.href='sorry.html'">I Changed My Mind</button>
+    <div class="cta-group">
+      <button class="nav-button action-yes" data-href="video.html">Show Me!</button>
+      <button class="nav-button action-no" data-href="sorry.html">I Changed My Mind</button>
     </div>
   </div>
   <a class="github-link" href="https://github.com/yash1823/dont-rileup-da-dawg" target="_blank">
     View Source on GitHub
   </a>  
+<script src="script.js" defer></script>
 </body>
 </html>

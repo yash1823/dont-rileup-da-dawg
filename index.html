@@ -6,20 +6,21 @@
   <title>Curious? Welcome...</title>
   <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body data-page="index">
   <div class="container">
     <h1>Kya Bolti Publik?</h1>
     <p class="question">
       Why did you click an anonymous website?<br>
       Are you sure you want to hear what I have to say to your dog?
     </p>
-    <div>
-      <button onclick="window.location.href='page1.html'">Yes, I'm sure!</button>
-      <button onclick="window.location.href='sorry.html'">No, never mind</button>
+    <div class="cta-group">
+      <button class="nav-button action-yes" data-href="page1.html">Yes, I'm sure!</button>
+      <button class="nav-button action-no" data-href="sorry.html">No, never mind</button>
     </div>
   </div>
   <a class="github-link" href="https://github.com/yash1823/dont-rileup-da-dawg" target="_blank">
     View Source on GitHub
   </a>  
+<script src="script.js" defer></script>
 </body>
 </html>
