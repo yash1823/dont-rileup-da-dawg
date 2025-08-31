@@ -302,6 +302,28 @@ function openSnapshotStudio(video) {
   wrap.querySelector('.studio-close').addEventListener('click', () => wrap.remove());
 }
 
+// Simple swipe navigation for touch devices
+function setupSwipeNavigation(yesHref, noHref) {
+  const el = document.querySelector('.container') || document.body;
+  let sx = 0, sy = 0, moved = false;
+  function onStart(e) {
+    const t = e.touches ? e.touches[0] : e;
+    sx = t.clientX; sy = t.clientY; moved = false;
+  }
+  function onMove() { moved = true; }
+  function onEnd(e) {
+    const t = e.changedTouches ? e.changedTouches[0] : e;
+    const dx = t.clientX - sx; const dy = t.clientY - sy;
+    if (Math.abs(dx) > 60 && Math.abs(dy) < 50) {
+      if (dx > 0 && yesHref) { earn('swiper','Swipe Right'); startCountdownThenNavigate(yesHref, 1); }
+      if (dx < 0 && noHref) { startCountdownThenNavigate(noHref, 1); }
+    }
+  }
+  el.addEventListener('touchstart', onStart, { passive: true });
+  el.addEventListener('touchmove', onMove, { passive: true });
+  el.addEventListener('touchend', onEnd);
+}
+
 // Confetti from earlier implementation
 function runConfetti(duration = 2000) {
   const canvas = document.createElement('canvas');
@@ -324,6 +346,7 @@ function runConfetti(duration = 2000) {
 // Boot
 document.addEventListener('DOMContentLoaded', () => {
   const body = document.body; const page = body.dataset.page || '';
+  const isTouch = 'ontouchstart' in window || navigator.maxTouchPoints > 0;
 
   // Navigation enhancements: use countdown
   const navButtons = Array.from(document.querySelectorAll('.nav-button'));
@@ -337,7 +360,7 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Keyboard shortcuts
+  // Keyboard shortcuts (desktop only hint)
   document.addEventListener('keydown', (e) => {
     const yes = document.querySelector('.action-yes');
     const no = document.querySelector('.action-no');
@@ -349,13 +372,22 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Hint on choice pages
+  // Hints and swipe on choice pages
   if (page === 'index' || page === 'step1' || page === 'step2') {
     const hint = document.createElement('div');
     hint.className = 'hint';
-    hint.textContent = 'Tip: press Y or N';
+    hint.textContent = isTouch ? 'Tip: swipe right for Yes, left for No — or long‑press Yes' : 'Tip: press Y or N';
     const container = document.querySelector('.container') || document.body;
     container.appendChild(hint);
+
+    if (isTouch) {
+      const yesBtn = document.querySelector('.action-yes');
+      const noBtn = document.querySelector('.action-no');
+      const yesHref = yesBtn ? yesBtn.getAttribute('data-href') : null;
+      const noHref = noBtn ? noBtn.getAttribute('data-href') : null;
+      setupSwipeNavigation(yesHref, noHref);
+      showToast('Swipe → Yes, ← No');
+    }
   }
 
   // Dodge the No button
