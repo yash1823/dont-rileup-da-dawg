@@ -63,3 +63,102 @@ body {
     background: rgba(255, 255, 255, 0.25);
   }
   
+  /* Enhancements */
+  .container {
+    max-width: 720px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 24px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    border-radius: 16px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+    animation: fade-in-up 500ms ease-out both;
+  }
+  
+  h1:hover {
+    transform: translateY(-2px) rotate(-0.5deg);
+    transition: transform 150ms ease;
+  }
+  
+  .cta-group {
+    display: inline-flex;
+    gap: 16px;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+  }
+  
+  .nav-button {
+    position: relative;
+    overflow: hidden;
+    transition: transform 0.15s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+  }
+  
+  .nav-button:focus-visible {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(255,255,255,0.25);
+  }
+  
+  .action-yes {
+    box-shadow: 0 0 0 rgba(0,0,0,0);
+  }
+  .action-yes:hover {
+    box-shadow: 0 8px 24px rgba(255, 255, 255, 0.1);
+    transform: translateY(-2px);
+  }
+  .action-yes:active {
+    transform: translateY(0);
+  }
+  
+  .action-no:hover {
+    animation: wiggle 450ms ease-in-out;
+  }
+  
+  .step-indicator {
+    display: flex;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin: 8px 0 24px;
+  }
+  .step-indicator .dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.25);
+  }
+  .step-indicator .dot.is-active {
+    background: #f0f0f0;
+    box-shadow: 0 0 0 4px rgba(255,255,255,0.08);
+  }
+  
+  @keyframes fade-in-up {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+  @keyframes wiggle {
+    0%, 100% { transform: rotate(0deg); }
+    20% { transform: rotate(-3deg); }
+    40% { transform: rotate(3deg); }
+    60% { transform: rotate(-2deg); }
+    80% { transform: rotate(2deg); }
+  }
+  
+  /* Page transition */
+  body.fade-out .container { opacity: 0; transform: translateY(8px); transition: all 200ms ease; }
+  
+  /* Confetti overlay */
+  .confetti-overlay {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 9999;
+  }
+  
+  @media (max-width: 600px) {
+    .container { padding: 18px; }
+    h1 { font-size: 1.6em; }
+    .question, p.message { font-size: 1.15em; }
+    button { font-size: 1.05em; padding: 10px 16px; }
+  }
