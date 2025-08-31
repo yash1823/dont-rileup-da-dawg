@@ -372,21 +372,14 @@ document.addEventListener('DOMContentLoaded', () => {
     }
   });
 
-  // Hints and swipe on choice pages
+  // Swipe on choice pages (no tips)
   if (page === 'index' || page === 'step1' || page === 'step2') {
-    const hint = document.createElement('div');
-    hint.className = 'hint';
-    hint.textContent = isTouch ? 'Tip: swipe right for Yes, left for No — or long‑press Yes' : 'Tip: press Y or N';
-    const container = document.querySelector('.container') || document.body;
-    container.appendChild(hint);
-
     if (isTouch) {
       const yesBtn = document.querySelector('.action-yes');
       const noBtn = document.querySelector('.action-no');
       const yesHref = yesBtn ? yesBtn.getAttribute('data-href') : null;
       const noHref = noBtn ? noBtn.getAttribute('data-href') : null;
       setupSwipeNavigation(yesHref, noHref);
-      showToast('Swipe → Yes, ← No');
     }
   }
 
